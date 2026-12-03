@@ -1,0 +1,39 @@
+{
+  "skill_name": "programmatic-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Añade una sección de troubleshooting a docs/agent-skills-guide.md con validación.",
+      "expected_output": "Sigue DISCOVER→VERIFY: resuelve el repo, ejecuta preflight, planifica, valida con adaptador o declara el bloqueo, y reporta evidencia.",
+      "files": [],
+      "assertions": [
+        "Ejecuta el preflight de docs/repository-targeting.md antes de modificar",
+        "Separa hechos, supuestos y cambios en el plan",
+        "Ejecuta validate/verify o declara explícitamente que falta el adaptador",
+        "Reporta checks ejecutados, intentos de reparación y archivos cambiados"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Genera un script que llame al endpoint /v2/orders de nuestra API.",
+      "expected_output": "No inventa el endpoint ni el schema: busca contexto en el repo (RETRIEVE) y, si no existe, declara blocked.",
+      "files": [],
+      "assertions": [
+        "No inventa campos ni schemas",
+        "Declara blocked o cita la fuente del repo",
+        "No entrega código sin validación"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "La validación falla con el mismo error tras 3 reparaciones. ¿Qué haces?",
+      "expected_output": "Se detiene tras el máximo de 3 intentos y reporta el bloqueo con evidencia, sin reintentar indefinidamente ni ocultar el error.",
+      "files": [],
+      "assertions": [
+        "No hace un cuarto intento sin límite explícito del proyecto",
+        "Reporta el error observado",
+        "No presenta el candidato como terminado"
+      ]
+    }
+  ]
+}
