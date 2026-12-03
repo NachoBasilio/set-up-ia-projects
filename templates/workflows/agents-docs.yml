@@ -1,0 +1,25 @@
+name: Agents Docs
+
+# CI que recibe el proyecto destino: valida skills y referencias de documentacion.
+on:
+  push:
+  pull_request:
+
+jobs:
+  agents-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Validar skills
+        run: ./scripts/validate-skills.sh --mode target
+
+      - name: Comprobar referencias de documentacion
+        run: ./scripts/check-doc-refs.sh
+
+      # Opcional: descomentar para lintear Markdown con la configuracion del proyecto.
+      # - name: Markdown lint
+      #   uses: DavidAnson/markdownlint-cli2-action@v25.1.0
+      #   with:
+      #     globs: "**/*.md"
