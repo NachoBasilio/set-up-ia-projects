@@ -21,6 +21,8 @@ usage() {
 Uso: ./scripts/install-kit.sh [--dry-run] [--agents] [--claude] DIRECTORIO_DESTINO
 
 Copia el kit al proyecto destino y no sobrescribe archivos existentes.
+Tampoco escribe a traves de un archivo o de un enlace que apunte fuera del
+destino: lo informa como conflicto. El destino no puede estar dentro del kit.
 
 Opciones:
   --dry-run   Muestra lo que haria sin escribir nada.
@@ -43,9 +45,27 @@ die_usage() {
   exit 1
 }
 
+# parent_is_safe <destino>: la carpeta existente mas cercana debe ser un
+# directorio que resuelva dentro de TARGET (sin archivos ni enlaces hacia fuera).
+parent_is_safe() {
+  local dir real
+  dir="$(dirname "$1")"
+  while [[ ! -e "$dir" && ! -L "$dir" ]]; do
+    dir="$(dirname "$dir")"
+  done
+  [[ -d "$dir" ]] || return 1
+  real="$(cd "$dir" && pwd -P)"
+  [[ "$real" == "$TARGET" || "$real" == "$TARGET"/* ]]
+}
+
 # install_file <origen> <destino>
 install_file() {
   local src="$1" dest="$2"
+  if ! parent_is_safe "$dest"; then
+    printf 'conflicto: %s (una carpeta de la ruta es un archivo o apunta fuera del destino; no se escribe)\n' "$dest"
+    conflicts=$((conflicts + 1))
+    return 0
+  fi
   if [[ -e "$dest" || -L "$dest" ]]; then
     if [[ -f "$dest" ]] && cmp -s "$src" "$dest"; then
       unchanged=$((unchanged + 1))
@@ -92,6 +112,7 @@ parse_args() {
   [[ -d "$TARGET" ]] || die_usage "El directorio destino no existe: $TARGET"
   TARGET="$(cd "$TARGET" && pwd -P)"
   [[ "$TARGET" != "$SRC_DIR" ]] || die_usage "El destino no puede ser el propio kit."
+  [[ "$TARGET" != "$SRC_DIR"/* ]] || die_usage "El destino no puede estar dentro del propio kit."
 
   if [[ "$WANT_AGENTS" -eq 0 && "$WANT_CLAUDE" -eq 0 ]]; then
     WANT_AGENTS=1

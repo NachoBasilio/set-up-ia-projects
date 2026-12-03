@@ -61,7 +61,7 @@ jobs:
       # cspell.json importa @cspell/dict-es-es: se instala explicito para no
       # depender de los diccionarios que traiga una action.
       - name: Install spelling tools
-        run: npm install --no-save --no-package-lock cspell@10.7.0 @cspell/dict-es-es@3.0.9
+        run: npm install --no-save --no-package-lock --ignore-scripts cspell@10.7.0 @cspell/dict-es-es@3.0.9
 
       - name: Spelling
         run: npx --no-install cspell --no-progress --config cspell.json "**/*.md"

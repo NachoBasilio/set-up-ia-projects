@@ -244,6 +244,64 @@ test_symlink_to_kit_is_rejected() {
   assert_missing "$kit/.github"
 }
 
+test_target_inside_kit_is_rejected() {
+  TESTS_RUN=$((TESTS_RUN + 1))
+  local base kit out status
+  base="$(new_scratch)"; kit="$base/kit"; out="$base/out.log"
+  create_kit "$kit"
+  mkdir -p "$kit/sub"
+
+  status="$(run_installer "$kit" "$out" "$kit/sub")"
+  assert_status "$status" 1
+  assert_contains "$out" 'dentro del propio kit'
+  assert_missing "$kit/sub/docs"
+}
+
+test_file_in_place_of_kit_dir_is_a_conflict() {
+  TESTS_RUN=$((TESTS_RUN + 1))
+  local base kit target out status
+  base="$(new_scratch)"; kit="$base/kit"; target="$base/target"; out="$base/out.log"
+  create_kit "$kit"
+  mkdir -p "$target"
+  printf 'no es carpeta\n' > "$target/docs"
+
+  status="$(run_installer "$kit" "$out" "$target")"
+  assert_status "$status" 0
+  assert_contains "$out" "conflicto: $target/docs/guia.md"
+  assert_contains "$out" '1 conflicto(s)'
+  assert_exists "$target/templates/AGENTS.md"
+  assert_exists "$target/.agents/skills/core-a/SKILL.md"
+  [[ "$(cat "$target/docs")" == 'no es carpeta' ]] || fail 'El archivo docs del destino cambio'
+}
+
+test_symlinked_dir_outside_target_is_a_conflict() {
+  TESTS_RUN=$((TESTS_RUN + 1))
+  local base kit target outside out status
+  base="$(new_scratch)"; kit="$base/kit"; target="$base/target"; outside="$base/fuera"; out="$base/out.log"
+  create_kit "$kit"
+  mkdir -p "$target" "$outside"
+  ln -s "$outside" "$target/docs"
+
+  status="$(run_installer "$kit" "$out" "$target")"
+  assert_status "$status" 0
+  assert_contains "$out" "conflicto: $target/docs/guia.md"
+  assert_missing "$outside/guia.md"
+}
+
+test_symlink_inside_target_is_still_followed() {
+  TESTS_RUN=$((TESTS_RUN + 1))
+  local base kit target out status
+  base="$(new_scratch)"; kit="$base/kit"; target="$base/target"; out="$base/out.log"
+  create_kit "$kit"
+  mkdir -p "$target/.agents/skills" "$target/.claude"
+  ln -s ../.agents/skills "$target/.claude/skills"
+
+  status="$(run_installer "$kit" "$out" "$target")"
+  assert_status "$status" 0
+  assert_contains "$out" '0 conflicto(s)'
+  assert_exists "$target/.agents/skills/core-a/SKILL.md"
+}
+
 # Regresion de la sonda 1 de la auditoria: el destino instalado debe validar.
 test_end_to_end_target_validates() {
   TESTS_RUN=$((TESTS_RUN + 1))
@@ -280,6 +338,10 @@ main() {
   test_dry_run_writes_nothing
   test_usage_errors_exit_one
   test_symlink_to_kit_is_rejected
+  test_target_inside_kit_is_rejected
+  test_file_in_place_of_kit_dir_is_a_conflict
+  test_symlinked_dir_outside_target_is_a_conflict
+  test_symlink_inside_target_is_still_followed
   test_end_to_end_target_validates
 
   rm -rf "${SCRATCH_DIRS[@]}"

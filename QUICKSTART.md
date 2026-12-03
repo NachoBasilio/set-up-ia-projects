@@ -21,7 +21,7 @@ Desde la raíz de este repo:
 | `.agents/skills/` y/o `.claude/skills/` | Skills núcleo; `--agents` / `--claude` eligen una ruta, sin flags van ambas ([cuál conviene](START-UP.md), FASE 4) |
 | `.github/workflows/agents-docs.yml` | CI de destino, desde `templates/workflows/agents-docs.yml` |
 
-- **Nunca sobrescribe.** Cada archivo existente se informa como `conflicto: <ruta> (existe; no se sobrescribe) — revisar con: diff -u <origen> <destino>`. Sale con `0` aunque haya conflictos; `1` es error de uso o destino inexistente.
+- **Nunca sobrescribe.** Cada archivo existente se informa como `conflicto: <ruta> (existe; no se sobrescribe) — revisar con: diff -u <origen> <destino>`. Tampoco escribe a través de un archivo o de un enlace que apunte fuera del destino: lo informa como conflicto. Sale con `0` aunque haya conflictos; `1` es error de uso, destino inexistente o destino dentro del propio kit.
 - **No crea `AGENTS.md` ni `CLAUDE.md`**: los propone el agente en el paso 2.
 
 ## 2. Configurar agente
