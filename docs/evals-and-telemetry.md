@@ -12,6 +12,16 @@ Las evals miden si el flujo mejora resultados reales; la telemetría explica dó
 
 La línea base no debe recibir instrucciones ocultas de la skill. Registrar versión del prompt, repositorio/snapshot, configuración y límites.
 
+## Evals de las skills núcleo
+
+Cada skill núcleo trae `evals/evals.json` (casos de salida: `prompt`, `expected_output`, `assertions`) y `evals/eval_queries.json` (consultas de activación con `should_trigger`; las negativas son casos cercanos), en el formato de [agentskills.io](https://agentskills.io/skill-creation/evaluating-skills).
+
+Este repositorio no incluye un runner de evals: no hay un comando para ejecutarlas. El proceso es manual o con la herramienta que elija el equipo:
+
+1. Ejecutar cada `prompt` de `evals.json` con y sin la skill, 3 veces en contextos limpios, y calificar cada aserción como PASS o FAIL con evidencia.
+2. Lanzar cada consulta de `eval_queries.json` 3 veces con la skill instalada y calcular la tasa de activación (umbral sugerido: 0,5).
+3. Aceptar la skill solo si mejora la tasa de acierto frente a la línea base; descartar las aserciones que pasan siempre en ambas configuraciones.
+
 ## Señales útiles
 
 - **Activación:** skill considerada y activada/no activada, con razón disponible para el cliente.

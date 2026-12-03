@@ -38,7 +38,7 @@ metadata:
 3. Recursos opcionales (`assets/`, `references/`, `scripts/`) solo si aportan valor real.
 4. Actualización de referencias en `README.md`, `AGENTS.md` o `START-UP.md` cuando aplique.
 5. Explicación breve en español para usuarios nuevos: qué resuelve la skill y por qué su tipo importa.
-6. Para skills no `example`, un `evals/evals.json` mínimo (ver [`evals/README.md`](evals/README.md) como referencia del formato).
+6. Para skills no `example`, un `evals/evals.json` mínimo (formato y procedimiento en `docs/evals-and-telemetry.md`; ejemplo real en `evals/evals.json` de esta skill).
 
 ## Frontmatter obligatorio
 
