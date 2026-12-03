@@ -401,6 +401,16 @@ test_metadata_list_value_is_error() {
   end_test
 }
 
+test_metadata_compact_list_is_error() {
+  begin_test
+  sed -i 's/^  owner: core/  owner:\n  - core/' "$REPO/Skills/skill-uno/SKILL.md"
+  local status
+  status="$(run_validator --spec-only)"
+  assert_status "$status" 1
+  assert_contains "$OUT" 'metadata.owner debe ser una cadena'
+  end_test
+}
+
 test_metadata_map_and_flow_list_are_errors() {
   begin_test
   sed -i 's/^  scope: .*/  scope: [root, other]\n  extra:\n    k: v/' "$REPO/Skills/skill-uno/SKILL.md"
@@ -681,6 +691,18 @@ test_git_worktree_uses_tracked_files_only() {
   end_test
 }
 
+test_git_worktree_checks_tracked_non_ascii_names() {
+  begin_test
+  printf 'skills/con-tilde\n' > "$REPO/guía.md"
+  git -C "$REPO" init -q
+  git -C "$REPO" add AGENTS.md Skills guía.md
+  local status
+  status="$(run_validator)"
+  assert_status "$status" 1
+  assert_contains "$OUT" 'guía.md: contiene referencia en minuscula'
+  end_test
+}
+
 test_atl_directory_is_no_longer_special() {
   begin_test
   mkdir -p "$REPO/.atl"
@@ -747,6 +769,7 @@ main() {
   test_block_scalars_and_quotes_parse
   test_empty_description_block_fails
   test_metadata_list_value_is_error
+  test_metadata_compact_list_is_error
   test_metadata_map_and_flow_list_are_errors
   test_retired_keys_are_errors_with_hint
   test_unknown_extra_metadata_key_is_allowed
@@ -767,6 +790,7 @@ main() {
   test_missing_evals_warning_only_for_non_example_scope
   test_warnings_do_not_change_exit_code
   test_git_worktree_uses_tracked_files_only
+  test_git_worktree_checks_tracked_non_ascii_names
   test_atl_directory_is_no_longer_special
   test_usage_errors_and_help
   test_validator_does_not_modify_files

@@ -156,6 +156,18 @@ test_refs_uses_tracked_files_in_git_repo() {
   assert_status "$status" 1
 }
 
+test_refs_checks_tracked_non_ascii_names() {
+  TESTS_RUN=$((TESTS_RUN + 1))
+  local root out status
+  root="$(new_scratch)"; out="$root/out.log"
+  git -C "$root" init -q
+  printf '[roto](nada.md)\n' > "$root/guía.md"
+  git -C "$root" add guía.md
+  status="$(run_script "$REFS_SCRIPT" "$out" "$root")"
+  assert_status "$status" 1
+  assert_contains "$out" 'guía.md:1'
+}
+
 test_refs_help_and_usage() {
   TESTS_RUN=$((TESTS_RUN + 1))
   local root out status
@@ -272,6 +284,19 @@ test_dup_excludes_self_contained_examples() {
   assert_status "$status" 0
 }
 
+test_dup_checks_tracked_non_ascii_names() {
+  TESTS_RUN=$((TESTS_RUN + 1))
+  local root out status
+  root="$(new_scratch)"; out="$root/out.log"
+  git -C "$root" init -q
+  printf 'uno\ndos\ntres\ncuatro\n' > "$root/sección.md"
+  printf 'uno\ndos\ntres\ncuatro\n' > "$root/b.md"
+  git -C "$root" add sección.md b.md
+  status="$(run_script "$DUP_SCRIPT" "$out" "$root")"
+  assert_status "$status" 1
+  assert_contains "$out" 'sección.md'
+}
+
 test_dup_usage_errors() {
   TESTS_RUN=$((TESTS_RUN + 1))
   local root out status
@@ -334,6 +359,7 @@ main() {
   test_refs_ignores_fenced_code_blocks_and_other_prefixes
   test_refs_skips_odd_and_node_modules
   test_refs_uses_tracked_files_in_git_repo
+  test_refs_checks_tracked_non_ascii_names
   test_refs_help_and_usage
   test_dup_block_across_two_files_fails
   test_dup_block_within_one_file_passes
@@ -343,6 +369,7 @@ main() {
   test_dup_default_threshold_is_four
   test_dup_excludes_odd_license_and_frontmatter
   test_dup_excludes_self_contained_examples
+  test_dup_checks_tracked_non_ascii_names
   test_dup_usage_errors
   test_hook_runs_both_checks_and_propagates_failure
 

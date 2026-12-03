@@ -18,10 +18,10 @@ metadata:
 <!--
 Plantilla canónica de SKILL.md (única fuente; el resto de la documentación enlaza aquí).
 Valores permitidos de `metadata` (todos cadenas; sin listas ni mapas):
-- skill_type: `capability_uplift` (capacidad técnica temporal; exige `review_by`, `sunset_at` recomendado) o `encoded_preference` (preferencia estable de equipo).
+- skill_type: `capability_uplift` (capacidad técnica temporal; `sunset_at` recomendado) o `encoded_preference` (preferencia estable de equipo).
 - risk_level: `low`, `medium` o `high`.
 - scope: tokens separados por espacio, p. ej. `"root"` o `"example"`.
-- review_by / sunset_at: fecha `YYYY-MM-DD` futura; `sunset_at` es opcional (quitar la línea si no aplica).
+- review_by / sunset_at: fecha `YYYY-MM-DD` futura; `review_by` es obligatoria en toda skill y `sunset_at` es opcional (quitar la línea si no aplica).
 - Retiradas: `auto_invoke` (usar `description`) y `allowed_tools` (usar `allowed-tools` de primer nivel solo si hace falta preaprobación).
 Fórmula de `description` (<= 1024 caracteres): frase 1 = qué hace (tercera persona); frase 2 = «Usar cuando…» con señales concretas; frase 3 opcional = «No usar para…».
 Restricciones de `name` y presupuesto del cuerpo: ver START-UP.md (FASE 4).

@@ -16,6 +16,6 @@ Nunca las instales tal cual en `.agents/skills/` ni en `.claude/skills/`: esos d
 
 ## Como usarlas
 
-1. Copia la carpeta de la skill relevante a `Skills/<nombre>/` del proyecto objetivo y cambia `scope` a `"root"` una vez adaptada.
+1. Copia la carpeta de la skill relevante a `.agents/skills/<nombre>/` del proyecto objetivo (y a `.claude/skills/<nombre>/` si se usa Claude Code; ambas copias deben quedar idénticas) y cambia `scope` a `"root"` una vez adaptada.
 2. Ajusta rutas, nombres de dominio y convenciones al proyecto real (no copiar verbatim).
 3. Corre `./scripts/validate-skills.sh` para confirmar que el frontmatter sigue siendo válido después de adaptarla; las skills no `example` deben incluir además `evals/evals.json`.

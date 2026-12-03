@@ -47,7 +47,7 @@ ROOT="$(cd "$ROOT" && pwd)"
 list_markdown_files() {
   local top
   if top="$(git -C "$ROOT" rev-parse --show-toplevel 2>/dev/null)" && [[ "$(cd "$top" && pwd -P)" == "$(cd "$ROOT" && pwd -P)" ]]; then
-    git -C "$ROOT" ls-files -- '*.md' | grep -v '^odd/' || true
+    git -c core.quotePath=false -C "$ROOT" ls-files -- '*.md' | grep -v '^odd/' || true
   else
     (cd "$ROOT" && find . \( -name .git -o -name node_modules -o -name odd \) -prune -o -type f -name '*.md' -print | sed 's|^\./||') | LC_ALL=C sort
   fi

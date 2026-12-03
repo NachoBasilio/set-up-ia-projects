@@ -207,7 +207,7 @@ parse_frontmatter() {
       }
       if (inmeta) {
         if (text ~ /^- /) {
-          if (pscope == "M" && ind > metaind) pkind = "list"
+          if (pscope == "M" && (ind > metaind || pval == "")) pkind = "list"
           else if (pscope == "T") pkind = "list"
           next
         }
@@ -556,7 +556,7 @@ list_markdown_docs() {
     local rel
     while IFS= read -r rel; do
       [[ -f "$ROOT_DIR/$rel" ]] && printf '%s\n' "$ROOT_DIR/$rel"
-    done < <(git -C "$ROOT_DIR" ls-files '*.md')
+    done < <(git -c core.quotePath=false -C "$ROOT_DIR" ls-files '*.md')
     return 0
   fi
   find "$ROOT_DIR" \
