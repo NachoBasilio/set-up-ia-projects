@@ -1,0 +1,6 @@
+# Comprobacion de enlaces locales y anclas. El modo sin red (--offline) se pasa en CI.
+# Uso local: lychee --config lychee.toml --offline './**/*.md'
+# lychee 0.24 espera un modo: none | anchor-only | text-only | full.
+include_fragments = "anchor-only"
+no_progress = true
+exclude_path = ["(^|/)odd/", "(^|/)node_modules/", "(^|/)\\.git/"]

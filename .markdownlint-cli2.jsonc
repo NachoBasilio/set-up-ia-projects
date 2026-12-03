@@ -1,0 +1,15 @@
+{
+  // Reglas segun el contrato C4 del plan de trabajo.
+  "config": {
+    "default": true,
+    // MD013: el texto en prosa no se parte por columnas; la longitud la revisan las personas.
+    "MD013": false,
+    // MD033: se permite HTML en linea (p. ej. <details>, <br>) en la documentacion.
+    "MD033": false,
+    // MD024: los encabezados repetidos solo se marcan entre hermanos.
+    "MD024": { "siblings_only": true },
+    // MD041: CLAUDE.md y templates/CLAUDE.md empiezan con la linea de import @AGENTS.md, no con un encabezado.
+    "MD041": false
+  },
+  "ignores": ["odd/**", "node_modules/**"]
+}
