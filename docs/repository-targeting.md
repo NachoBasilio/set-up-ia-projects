@@ -7,6 +7,7 @@ Este es el contrato operativo del framework para evitar aplicar un flujo reutili
 Antes de cualquier lectura, escritura o mutación:
 
 1. Identifica la raíz canónica:
+
    ```bash
    git rev-parse --show-toplevel
    pwd
@@ -14,6 +15,7 @@ Antes de cualquier lectura, escritura o mutación:
    git remote -v
    git branch --show-current
    ```
+
 2. Inspecciona el `AGENTS.md` y el `README.md` más cercanos a esa raíz. Si existen instrucciones en subdirectorios relevantes, léelas antes de tocar esos archivos.
 3. Registra la evidencia: ruta absoluta, rama, estado, remotes y objetivo solicitado.
 
@@ -61,12 +63,14 @@ Los force pushes son excepcionales. Solo se permite `--force-with-lease` con aut
 
 1. **Detén** toda escritura, push y cambio adicional.
 2. Conserva la evidencia sin sobrescribir trabajo:
+
    ```bash
    git status --short --branch
    git log --oneline --decorate -n 10
    git reflog --date=local -n 20
    git remote -v
    ```
+
 3. Identifica qué rama, commit, remote y archivos fueron afectados.
 4. Preserva el trabajo del usuario (`git diff`, `git diff --staged` o una copia/commit temporal acordado); no borres ni resetees cambios sin autorización.
 5. Restaura la rama y el remote local solo con una referencia conocida y verificada. Si hace falta recuperar un ref remoto, usa el procedimiento aprobado y la autorización correspondiente.
