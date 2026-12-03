@@ -103,14 +103,11 @@ license: Apache-2.0
 metadata:
   author: qa
   version: "1.0.0"
-  scope:
-    - root
-  auto_invoke:
-    - "run uno"
   owner: core
   skill_type: encoded_preference
+  scope: "root"
   risk_level: low
-  allowed_tools: []
+  review_by: "2099-12-31"
 ---
 
 # skill uno
