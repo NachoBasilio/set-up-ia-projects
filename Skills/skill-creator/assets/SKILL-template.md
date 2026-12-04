@@ -1,25 +1,32 @@
 ---
 name: <skill-name>
-description: >
-  <Que hace esta skill>.
-  Trigger: <Cuando debe activarse automaticamente>.
+description: >-
+  <Qué hace, en tercera persona>. Usar cuando <señales y palabras clave
+  concretas>. No usar para <casos cercanos>.
 license: Apache-2.0
 metadata:
   author: <equipo-o-org>
   version: "1.0.0"
-  scope:
-    - root
-  auto_invoke:
-    - "<accion o contexto>"
   owner: <responsable>
   skill_type: capability_uplift
-  review_by: "YYYY-MM-DD"
-  sunset_at: null
+  scope: "root"
   risk_level: low
-  allowed_tools: []
+  review_by: "YYYY-MM-DD"
+  sunset_at: "YYYY-MM-DD"
 ---
 
-<!-- Restricciones de name/description y presupuesto de tokens: ver START-UP.md (FASE 4) -->
+<!--
+Plantilla canónica de SKILL.md (única fuente; el resto de la documentación enlaza aquí).
+Valores permitidos de `metadata` (todos cadenas; sin listas ni mapas):
+- skill_type: `capability_uplift` (capacidad técnica temporal; `sunset_at` recomendado) o `encoded_preference` (preferencia estable de equipo).
+- risk_level: `low`, `medium` o `high`.
+- scope: tokens separados por espacio, p. ej. `"root"` o `"example"`.
+- review_by / sunset_at: fecha `YYYY-MM-DD` futura; `review_by` es obligatoria en toda skill y `sunset_at` es opcional (quitar la línea si no aplica).
+- Retiradas: `auto_invoke` (usar `description`) y `allowed_tools` (usar `allowed-tools` de primer nivel solo si hace falta preaprobación).
+Fórmula de `description` (<= 1024 caracteres): frase 1 = qué hace (tercera persona); frase 2 = «Usar cuando…» con señales concretas; frase 3 opcional = «No usar para…».
+Restricciones de `name` y presupuesto del cuerpo: ver START-UP.md (FASE 4).
+Elimina este comentario al crear la skill.
+-->
 
 # <skill-name>
 
@@ -41,7 +48,7 @@ antes de leer o modificar el repositorio.
 - <caso 1>
 - <caso 2>
 
-## Explicacion para usuarios nuevos
+## Explicación para usuarios nuevos
 
 Esta skill es de tipo `<capability_uplift|encoded_preference>`.
 Explica brevemente por que ese tipo aplica y si debe caducar o mantenerse.
@@ -55,7 +62,7 @@ Explica brevemente por que ese tipo aplica y si debe caducar o mantenerse.
 - <regla 1>
 - <regla 2>
 
-## Checklist rapido
+## Checklist rápido
 
 - [ ] <control 1>
 - [ ] <control 2>

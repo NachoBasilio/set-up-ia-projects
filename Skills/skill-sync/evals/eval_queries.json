@@ -1,0 +1,78 @@
+[
+  {
+    "query": "Sincroniza las skills después de mi cambio",
+    "should_trigger": true
+  },
+  {
+    "query": "Valida que todas las skills tengan metadata correcta",
+    "should_trigger": true
+  },
+  {
+    "query": "Actualiza las referencias a skills en AGENTS.md",
+    "should_trigger": true
+  },
+  {
+    "query": "Terminé la migración legacy, comprueba la coherencia con START-UP.md",
+    "should_trigger": true
+  },
+  {
+    "query": "Audita la metadata de Skills/*/SKILL.md",
+    "should_trigger": true
+  },
+  {
+    "query": "Verifica que no queden rutas con skills/ en minúscula",
+    "should_trigger": true
+  },
+  {
+    "query": "Comprueba que review_by de cada skill esté en el futuro",
+    "should_trigger": true
+  },
+  {
+    "query": "Acabo de crear una skill nueva, ¿está alineada con AGENTS.md?",
+    "should_trigger": true
+  },
+  {
+    "query": "Revisa que los archivos legacy Skills/*.md sean solo redirects",
+    "should_trigger": true
+  },
+  {
+    "query": "Crea una skill nueva para commits",
+    "should_trigger": false
+  },
+  {
+    "query": "Redacta el cuerpo de una skill de testing",
+    "should_trigger": false
+  },
+  {
+    "query": "Explica cómo funciona el validador por dentro",
+    "should_trigger": false
+  },
+  {
+    "query": "Escribe tests para scripts/validate-skills.sh",
+    "should_trigger": false
+  },
+  {
+    "query": "Instala las skills en .claude/skills/",
+    "should_trigger": false
+  },
+  {
+    "query": "Corrige un error de TypeScript en el store",
+    "should_trigger": false
+  },
+  {
+    "query": "Resume el README",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz el commit de estos cambios",
+    "should_trigger": false
+  },
+  {
+    "query": "Traduce la documentación al inglés",
+    "should_trigger": false
+  },
+  {
+    "query": "Diseña la arquitectura del frontend",
+    "should_trigger": false
+  }
+]

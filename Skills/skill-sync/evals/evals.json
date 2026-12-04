@@ -1,0 +1,38 @@
+{
+  "skill_name": "skill-sync",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Acabo de modificar Skills/skill-creator/SKILL.md. Sincroniza y valida las skills.",
+      "expected_output": "Revisa metadata contra el perfil del framework, ejecuta ./scripts/validate-skills.sh (primero --dry-run si corresponde) y reporta hallazgos sin editar de más.",
+      "files": [],
+      "assertions": [
+        "Ejecuta o propone ./scripts/validate-skills.sh con flags reales (--dry-run, --spec-only, --mode)",
+        "Reporta cada hallazgo con archivo",
+        "No inventa scripts inexistentes",
+        "Limita los cambios a las secciones afectadas"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Hay una skill con 'scope: [root]' y 'auto_invoke' en la metadata. ¿Está bien?",
+      "expected_output": "Señala que scope debe ser cadena y que auto_invoke y allowed_tools están retiradas; propone mover las señales a description.",
+      "files": [],
+      "assertions": [
+        "Identifica scope como lista inválida (debe ser cadena)",
+        "Identifica auto_invoke como clave retirada",
+        "Propone plegar las señales en description"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Genera automáticamente la tabla de skills dentro de AGENTS.md.",
+      "expected_output": "Declara que no promete tablas autogeneradas; las referencias se mantienen a mano y se verifican con el validador.",
+      "files": [],
+      "assertions": [
+        "No genera ni promete una tabla autogenerada",
+        "Menciona el mantenimiento manual y el validador"
+      ]
+    }
+  ]
+}

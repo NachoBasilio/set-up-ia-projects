@@ -1,113 +1,73 @@
 # Quickstart (5 minutos)
 
-Aplicá este framework a cualquier proyecto en minutos. Validación local + CI, sin lock-in.
+Instala el kit en un proyecto, deja que tu agente proponga `AGENTS.md` y skills, y valida. Validación local + CI, sin lock-in.
 
-## Antes de tocar NADA (OBLIGATORIO)
+## 0. Preflight (OBLIGATORIO)
 
-### Identidad del repositorio
+Antes de copiar o leer nada, aplica [`docs/repository-targeting.md`](docs/repository-targeting.md). Si el destino es ambiguo, detente y pregunta. Tipo de proyecto y arquitectura se confirman en la FASE 2 de [`START-UP.md`](START-UP.md).
 
-Lee [`docs/repository-targeting.md`](docs/repository-targeting.md) y verifica:
+## 1. Instalar el kit
 
-- [ ] `git rev-parse --show-toplevel` coincide con el repositorio esperado.
-- [ ] Inspeccionaste `pwd`, `git status --short --branch`, `git remote -v` y la rama actual.
-- [ ] Revisaste el `AGENTS.md` y `README.md` más cercanos.
-- [ ] Confirmaste si el cambio es del framework reusable o de una aplicación.
-- [ ] Si hay varios destinos plausibles o alguna identidad es ambigua, te detuviste para preguntar.
+Desde la raíz de este repo:
 
-Confirma explícitamente con tu agente:
-- **Tipo de proyecto**: web, API, mobile, desktop, librería, monorepo
-- **Arquitectura**: capas, hexagonal, clean, modular, feature-first
-
-⚠️ **Si no está claro**: marca como "suposición a validar", NO cierres setup sin confirmación.
-
-## 1. Copiar base
-
-Luego de confirmar el destino, selecciona el workflow y la skill aplicable. Para tareas con generación o cambios, usa [`docs/programmatic-workflow.md`](docs/programmatic-workflow.md) y [`Skills/programmatic-workflow/SKILL.md`](Skills/programmatic-workflow/SKILL.md): recuperar antes de generar, validar antes de entregar y verificar al final.
-
-En tu proyecto target:
 ```bash
-# Copiar estos archivos/carpetas desde start-up-proyecto/
-cp START-UP.md tu-proyecto/
-cp AGENTS.md tu-proyecto/  
-cp -r Skills/ tu-proyecto/
-cp -r scripts/ tu-proyecto/
+./scripts/install-kit.sh --dry-run <destino>   # ver qué haría
+./scripts/install-kit.sh [--agents] [--claude] <destino>
 ```
+
+| Resultado en `<destino>` | Detalle |
+| --- | --- |
+| `START-UP.md`, `MIGRACION.md`, `docs/`, `templates/`, `scripts/`, `Skills/` | Kit de distribución |
+| `.agents/skills/` y/o `.claude/skills/` | Skills núcleo; `--agents` / `--claude` eligen una ruta, sin flags van ambas ([cuál conviene](START-UP.md), FASE 4) |
+| `.github/workflows/agents-docs.yml` | CI de destino, desde `templates/workflows/agents-docs.yml` |
+
+- **Nunca sobrescribe.** Cada archivo existente se informa como `conflicto: <ruta> (existe; no se sobrescribe) — revisar con: diff -u <origen> <destino>`. Tampoco escribe a través de un archivo o de un enlace que apunte fuera del destino: lo informa como conflicto. Sale con `0` aunque haya conflictos; `1` es error de uso, destino inexistente o destino dentro del propio kit.
+- **No crea `AGENTS.md` ni `CLAUDE.md`**: los propone el agente en el paso 2.
 
 ## 2. Configurar agente
 
-**OpenCode/Claude** sobre el proyecto target.
+Abre tu agente sobre el proyecto destino con este prompt:
 
-**Prompt recomendado**:
-```
-Usa START-UP.md como protocolo. Analiza este repo completo, adapta AGENTS.md 
-al contexto real y crea skills en formato Skills/<nombre>/SKILL.md.
+```text
+Usa START-UP.md como protocolo. Analiza este repo y propón AGENTS.md y CLAUDE.md
+a partir de templates/, más las skills que hagan falta.
+Si ya existen AGENTS.md, CLAUDE.md o skills, propón un diff; no sobrescribas.
+Solo lo que no se infiere del código. No inventar comandos.
 
 Contexto del proyecto: [web app, API REST, etc.]
 Arquitectura: [capas, hexagonal, etc.]
-
-Mantener reglas verificables y anti-ruido. No inventar comandos.
+Agentes del equipo: [Claude Code, Codex, Gemini CLI, Copilot, etc.]
 ```
 
-## 3. Taxonomía de skills
+Todo lo generado es una **propuesta**: una persona lo revisa y lo aprueba antes de commitear.
 
-Toda skill nueva debe declarar `skill_type`: `capability_uplift` (temporal) o `encoded_preference` (estable). Definición completa y regla de `review_by`: ver `START-UP.md` (FASE 4).
-
-Proyecto React + Vite + TypeScript: partir de `Skills/examples/react-vite-ts/` (`scope: [example]`) y adaptar, no copiar verbatim.
-
-## 4. Validar setup
+## 3. Validar
 
 ```bash
-# Desde tu proyecto
-./scripts/validate-skills.sh --dry-run  # Solo auditoría
-./scripts/validate-skills.sh            # Validación completa
+./scripts/validate-skills.sh --dry-run   # informativo: reporta todo y SIEMPRE sale con 0
+./scripts/validate-skills.sh             # 0 = sin errores, 1 = hay errores
+./scripts/check-doc-refs.sh              # enlaces relativos y rutas entre backticks
+git config core.hooksPath scripts/hooks # opcional: activa scripts/hooks/pre-commit
 ```
 
-`validate-skills.sh` es el validador de metadata de skills (estructura y frontmatter): corre una sola vez sobre el setup, y es distinto de la etapa `VALIDATE` del flujo programático por tarea ([`docs/programmatic-workflow.md`](docs/programmatic-workflow.md)), que valida cada artefacto generado.
+- Modo `target` por defecto (exige `AGENTS.md`); en este repo se usa `--mode framework`.
+- El validador revisa `AGENTS.md` y skills, **no enlaces**: de eso se ocupa `check-doc-refs.sh`.
+- Las advertencias (tamaño, `review_by` vencido, revisión humana) nunca hacen fallar.
+- La etapa `VALIDATE` por tarea es otra cosa: [`docs/programmatic-workflow.md`](docs/programmatic-workflow.md).
 
-**Interpretación**:
-- ✅ `0`: setup correcto
-- ❌ `1`: errores a corregir
+## 4. Iterar hasta que funcione
 
-## 5. Iterar hasta que funcione
+1. Leer los errores del script.
+2. Corregir `AGENTS.md` o `<skill>/SKILL.md` según la [plantilla de frontmatter](Skills/skill-creator/assets/SKILL-template.md).
+3. Re-validar.
 
-Si falla validación:
-1. Revisar errores en output del script
-2. Corregir `AGENTS.md` o `Skills/*/SKILL.md`
-3. Re-validar
-
-**Errores comunes**:
-- Falta `metadata.review_by` en `capability_uplift`
-- Falta frontmatter obligatorio
-- Referencias a paths que no existen
-
-## Ejemplos de uso
-
-**React app**:
-```
-Contexto: SPA React con TypeScript, arquitectura por features
-Stack: Vite + Vitest + ESLint + Prettier
-```
-
-**API Node.js**:
-```
-Contexto: API REST con Express, arquitectura hexagonal
-Stack: Node.js + TypeScript + Jest + Docker
-```
-
-**Librería Python**:
-```
-Contexto: Librería de data science, arquitectura modular
-Stack: Python + pytest + ruff + mypy
-```
+**Errores comunes**: falta metadata requerida, claves retiradas (`auto_invoke`, `allowed_tools`), `name` distinto del directorio, copias desincronizadas entre `.agents/skills/` y `.claude/skills/`. Tipos de skill y ciclo de vida: [`START-UP.md`](START-UP.md) (FASE 4).
 
 ## Referencias
 
-- [README.md](README.md) - Visión general y filosofía
-- [START-UP.md](START-UP.md) - Protocolo completo paso a paso
-- [MIGRACION.md](MIGRACION.md) - Plan de evolución y mantenimiento
-- [docs/agent-skills-guide.md](docs/agent-skills-guide.md) - Formato Agent Skills y arquitectura operativa
-- [docs/programmatic-workflow.md](docs/programmatic-workflow.md) - Contrato canónico de siete etapas
-- [docs/deterministic-adapters.md](docs/deterministic-adapters.md) - Contratos de los adaptadores deterministas
-- [docs/evals-and-telemetry.md](docs/evals-and-telemetry.md) - Cómo medir si una skill mejora resultados reales
-- [docs/repository-targeting.md](docs/repository-targeting.md) - Preflight de identidad del repositorio
-- `scripts/adapters/` - Implementaciones de referencia de `search_docs`, `validate` y `verify`
+- [README.md](README.md): visión general y filosofía.
+- [START-UP.md](START-UP.md): protocolo completo por fases.
+- [MIGRACION.md](MIGRACION.md): plan de migración y mantenimiento.
+- [docs/agent-skills-guide.md](docs/agent-skills-guide.md): formato Agent Skills y arquitectura operativa.
+- [docs/deterministic-adapters.md](docs/deterministic-adapters.md): contratos de adaptadores (`scripts/adapters/` son las implementaciones de referencia).
+- [docs/evals-and-telemetry.md](docs/evals-and-telemetry.md): medir si una skill mejora resultados.

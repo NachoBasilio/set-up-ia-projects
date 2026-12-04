@@ -1,8 +1,6 @@
 # Contrato del flujo programático
 
-Este es el contrato canónico de ejecución. Una tarea no entrega un artefacto generado sin pasar por las etapas aplicables y sus criterios de parada.
-
-Es el **contrato de ejecución** por tarea: se aplica dentro de cada tarea, no en el setup del proyecto. `START-UP.md` es el protocolo de configuración de una sola vez por proyecto y lo invoca cuando corresponde.
+Contrato de ejecución de siete etapas: se aplica dentro de cada tarea, no en el setup del proyecto (eso es [`START-UP.md`](../START-UP.md)). Una tarea no entrega un artefacto generado sin pasar por las etapas aplicables y sus criterios de parada.
 
 ## Flujo rápido
 
@@ -17,7 +15,7 @@ DISCOVER → RETRIEVE → PLAN → GENERATE → VALIDATE → REPAIR (≤ N) → 
 ## Siete etapas
 
 | Etapa | Propósito e inputs | Acciones deterministas | Evidencia / salida | Parada |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **DISCOVER** | Entender prompt y skills disponibles | Resolver preflight de [`repository-targeting.md`](repository-targeting.md); evaluar nombre y `description` | Skill seleccionada, repositorio objetivo y alcance | Detener si hay destino ambiguo o no hay skill aplicable |
 | **RETRIEVE** | Obtener contexto verificable | Ejecutar `search_docs` o adaptador equivalente; registrar fuentes, versión y límites | Paquete de contexto con origen y estado | Bloquear si falta el adaptador o la fuente requerida; no inventar |
 | **PLAN** | Convertir evidencia en plan | LLM separa hechos, supuestos a validar, cambios y criterios de aceptación | Plan trazable a fuentes y archivos | Detener si un supuesto crítico no puede validarse |

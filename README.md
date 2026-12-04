@@ -4,38 +4,33 @@ Framework para que agentes trabajen en tu proyecto sin romper todo. La IA entien
 
 ## Quickstart (5 minutos)
 
-Antes de elegir setup o skill, aplica el [preflight de repositorio](docs/repository-targeting.md). Después sigue el [flujo programático canónico](docs/programmatic-workflow.md): `DISCOVER → RETRIEVE → PLAN → GENERATE → VALIDATE → REPAIR → VERIFY`.
+Antes de elegir setup o skill, aplica el [preflight de repositorio](docs/repository-targeting.md). Para tareas con generación o cambios, sigue el [flujo programático](docs/programmatic-workflow.md).
 
-1. Copia `START-UP.md`, `AGENTS.md`, `Skills/` y `scripts/` a tu proyecto
-2. Ejecuta: `./scripts/validate-skills.sh --dry-run`
-3. Usa tu agente con: *"Usa START-UP.md como protocolo, analiza el repo y configura AGENTS/Skills para este contexto"*
+1. Desde este repo: `./scripts/install-kit.sh [--agents] [--claude] <destino>`. Copia el kit, instala las skills en `.agents/skills/` y/o `.claude/skills/` (sin flags, ambas) y el CI de destino. **Nunca sobrescribe**: lo que ya existe se informa como conflicto.
+2. En el destino: `./scripts/validate-skills.sh --dry-run` (informativo, siempre sale con 0).
+3. Usa tu agente con: *"Usa START-UP.md como protocolo, analiza el repo y propón AGENTS.md, CLAUDE.md y skills para este contexto"*. Lo que genere es una propuesta que una persona aprueba.
 
 Ver [QUICKSTART.md](QUICKSTART.md) para detalles.
 
 ## Estructura del framework
 
-- **[START-UP.md](START-UP.md)** → Protocolo completo por fases para configurar cualquier proyecto
-- **[AGENTS.md](AGENTS.md)** → Reglas mínimas y verificables para agentes (anti-ruido)
-- **Skills/<nombre>/SKILL.md** → Templates con dos tipos. Definición completa y reglas de ciclo de vida: `START-UP.md` (FASE 4).
-  - `capability_uplift`: capacidad técnica temporal.
-  - `encoded_preference`: preferencia de equipo estable.
-  - `Skills/examples/react-vite-ts/` → ejemplos concretos para stack React + Vite + TypeScript (`scope: [example]`, para adaptar, no copiar)
+- **[START-UP.md](START-UP.md)** → Protocolo por fases para configurar cualquier proyecto (incluye taxonomía de skills y dónde instalarlas)
+- **[QUICKSTART.md](QUICKSTART.md)** → Instalación y validación en 5 minutos
+- **[AGENTS.md](AGENTS.md)** → Reglas mínimas y verificables para agentes (anti-ruido); `CLAUDE.md` solo lo importa
+- **[templates/](templates/)** → `AGENTS.md` y `CLAUDE.md` para el proyecto destino, y el CI que instala el kit
+- **Skills/<nombre>/SKILL.md** → Skills del kit; frontmatter en [`Skills/skill-creator/assets/SKILL-template.md`](Skills/skill-creator/assets/SKILL-template.md)
+  - `Skills/examples/react-vite-ts/` → ejemplos para React + Vite + TypeScript (`scope: "example"`, para adaptar, no copiar)
 - **[MIGRACION.md](MIGRACION.md)** → Plan de migración y mantenimiento
-- **[docs/repository-targeting.md](docs/repository-targeting.md)** → Protocolo canónico para identificar el repositorio correcto antes de cualquier cambio
-- **[docs/agent-skills-guide.md](docs/agent-skills-guide.md)** → Diferencia entre el formato Agent Skills y este controlador operativo
-- **[docs/programmatic-workflow.md](docs/programmatic-workflow.md)** → Contrato de siete etapas
-- **[docs/deterministic-adapters.md](docs/deterministic-adapters.md)** → Contratos de los adaptadores deterministas (`search_docs`, `validate`, `verify`)
-- **[docs/evals-and-telemetry.md](docs/evals-and-telemetry.md)** → Cómo medir si una skill mejora resultados reales
-- **[Skills/programmatic-workflow/SKILL.md](Skills/programmatic-workflow/SKILL.md)** → Skill reusable para aplicar el flujo
-- **scripts/validate-skills.sh** → Validador de metadata de skills (estructura y frontmatter); distinto de la etapa VALIDATE por tarea del flujo programático
-- **scripts/adapters/** → Implementaciones de referencia de los adaptadores deterministas de este repo
+- **[docs/](docs/)** → [repository-targeting](docs/repository-targeting.md) (preflight), [programmatic-workflow](docs/programmatic-workflow.md) (siete etapas), [agent-skills-guide](docs/agent-skills-guide.md), [deterministic-adapters](docs/deterministic-adapters.md), [evals-and-telemetry](docs/evals-and-telemetry.md)
+- **scripts/** → `install-kit.sh` (instalador), `validate-skills.sh` (metadata de skills; distinto de la etapa VALIDATE por tarea), `check-doc-refs.sh` (enlaces y rutas), `check-duplication.sh` (bloques repetidos), `hooks/` (pre-commit) y `adapters/` (implementaciones de referencia de los adaptadores)
+- **[.github/CODEOWNERS](.github/CODEOWNERS)** y **[LICENSE](LICENSE)** → Propiedad de los archivos de agente y licencia Apache-2.0
 
 ## Regla fundamental
 
 No importa tu stack (React, Go, Python, lo que sea):
 
 - **Linter configurado** y ejecutándose automáticamente
-- **Validación antes de commit** (el script ya lo hace)
+- **Validación antes de commit**: `git config core.hooksPath scripts/hooks` activa el hook `pre-commit` del repo
 - **Tests que realmente validen algo**
 
 Sin esto, cualquier IA genera código que "funciona" en su máquina pero explota en producción.

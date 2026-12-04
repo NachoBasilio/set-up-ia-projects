@@ -1,0 +1,78 @@
+[
+  {
+    "query": "Crea una skill para revisar PRs en este repo",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito una skill nueva para nuestras convenciones de commits",
+    "should_trigger": true
+  },
+  {
+    "query": "Migra esta skill legacy a Skills/<nombre>/SKILL.md",
+    "should_trigger": true
+  },
+  {
+    "query": "Estandariza la estructura de nuestras skills con el skill template",
+    "should_trigger": true
+  },
+  {
+    "query": "Quiero documentar un patrón de uso de IA como skill reutilizable",
+    "should_trigger": true
+  },
+  {
+    "query": "Genera el SKILL.md para la convención de naming del proyecto",
+    "should_trigger": true
+  },
+  {
+    "query": "Convierte Skills/foo.md en una carpeta con SKILL.md y metadata válida",
+    "should_trigger": true
+  },
+  {
+    "query": "Escribe una nueva skill con buena description y criterios de no uso",
+    "should_trigger": true
+  },
+  {
+    "query": "Arma una skill de skill_type encoded_preference para nuestro estilo de tests",
+    "should_trigger": true
+  },
+  {
+    "query": "Corrige el typo en el README",
+    "should_trigger": false
+  },
+  {
+    "query": "Explica qué es una skill de agente",
+    "should_trigger": false
+  },
+  {
+    "query": "Revisa que los frontmatter de Skills/ pasen el validador",
+    "should_trigger": false
+  },
+  {
+    "query": "Edita la sección 'Reglas críticas' de la skill programmatic-workflow",
+    "should_trigger": false
+  },
+  {
+    "query": "Sincroniza AGENTS.md con las skills existentes",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea un componente React para el formulario de login",
+    "should_trigger": false
+  },
+  {
+    "query": "Escribe un script bash que copie archivos",
+    "should_trigger": false
+  },
+  {
+    "query": "Genera la documentación de la API",
+    "should_trigger": false
+  },
+  {
+    "query": "Actualiza review_by de todas las skills",
+    "should_trigger": false
+  },
+  {
+    "query": "Renombra la carpeta Skills/examples",
+    "should_trigger": false
+  }
+]

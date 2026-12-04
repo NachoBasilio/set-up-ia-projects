@@ -1,0 +1,40 @@
+{
+  "skill_name": "skill-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Necesito una skill para estandarizar cómo escribimos los mensajes de commit en este repo. Créala.",
+      "expected_output": "Crea Skills/<nombre>/SKILL.md con frontmatter según la plantilla canónica; description con fórmula (qué hace, «Usar cuando…», «No usar para…»).",
+      "files": [],
+      "assertions": [
+        "Existe Skills/<nombre>/SKILL.md y name coincide con el directorio",
+        "metadata contiene author, version, owner, skill_type, scope, risk_level, review_by como cadenas",
+        "No aparecen auto_invoke ni allowed_tools",
+        "description <= 1024 caracteres y contiene «Usar cuando»",
+        "Declara skill_type con justificación breve para usuarios nuevos"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Migra Skills/mi-skill.md (formato legacy con auto_invoke como lista y scope: [root]) al formato moderno.",
+      "expected_output": "Crea Skills/mi-skill/SKILL.md, convierte scope a cadena, pliega auto_invoke en description y deja el archivo plano como redirect con 'Retiro: YYYY-MM-DD'.",
+      "files": [],
+      "assertions": [
+        "scope es la cadena \"root\"",
+        "Las señales de auto_invoke aparecen en description",
+        "El archivo legacy queda como redirect con línea Retiro:",
+        "No se duplica contenido funcional"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Crea una skill que haga lo mismo que skill-sync.",
+      "expected_output": "Detecta que ya existe una skill equivalente y no crea una nueva; propone reutilizar o ampliar skill-sync.",
+      "files": [],
+      "assertions": [
+        "No crea Skills/<nuevo>/SKILL.md",
+        "Menciona la skill existente skill-sync"
+      ]
+    }
+  ]
+}

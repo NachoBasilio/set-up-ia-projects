@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#
+# Hook de pre-commit: valida skills y referencias de documentacion.
+# Activar con: git config core.hooksPath scripts/hooks
+# Modo del validador: SETUP_IA_VALIDATE_MODE=target|framework (por defecto, target).
+
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+./scripts/validate-skills.sh --mode "${SETUP_IA_VALIDATE_MODE:-target}"
+./scripts/check-doc-refs.sh

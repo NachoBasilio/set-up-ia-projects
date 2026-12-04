@@ -1,0 +1,78 @@
+[
+  {
+    "query": "Genera este módulo con validación y evidencia",
+    "should_trigger": true
+  },
+  {
+    "query": "Modifica el workflow de CI y verifica el resultado",
+    "should_trigger": true
+  },
+  {
+    "query": "Documenta este comando y valida que exista",
+    "should_trigger": true
+  },
+  {
+    "query": "Aplica reparación acotada al fallo del validador",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito un cambio con checks y reporte de evidencia",
+    "should_trigger": true
+  },
+  {
+    "query": "Genera el archivo de configuración y valídalo antes de entregarlo",
+    "should_trigger": true
+  },
+  {
+    "query": "Modifica la guía y comprueba las referencias",
+    "should_trigger": true
+  },
+  {
+    "query": "Haz el cambio paso a paso con DISCOVER, PLAN y VERIFY",
+    "should_trigger": true
+  },
+  {
+    "query": "Implementa la función con validación independiente al final",
+    "should_trigger": true
+  },
+  {
+    "query": "¿Qué hora es en Madrid?",
+    "should_trigger": false
+  },
+  {
+    "query": "Explica la diferencia entre let y const",
+    "should_trigger": false
+  },
+  {
+    "query": "Traduce este párrafo al francés",
+    "should_trigger": false
+  },
+  {
+    "query": "Lista los archivos de la carpeta Skills",
+    "should_trigger": false
+  },
+  {
+    "query": "Escribe un poema sobre el mar",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea una skill nueva para commits",
+    "should_trigger": false
+  },
+  {
+    "query": "Sincroniza la metadata de las skills",
+    "should_trigger": false
+  },
+  {
+    "query": "Dame ideas de nombre para el proyecto",
+    "should_trigger": false
+  },
+  {
+    "query": "Qué es un adaptador determinista, solo explícalo",
+    "should_trigger": false
+  },
+  {
+    "query": "Corrige este typo en el README",
+    "should_trigger": false
+  }
+]

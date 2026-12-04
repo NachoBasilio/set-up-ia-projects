@@ -1,26 +1,18 @@
 ---
 name: zustand-store
-description: "Trigger: crear store, nuevo store, estado global, zustand, store de. Convenciones para crear y decidir stores de Zustand en un stack React + Vite + TypeScript."
+description: >-
+  Define las convenciones para crear y decidir stores de Zustand en un stack
+  React + Vite + TypeScript. Usar cuando se pida crear un store, un store
+  nuevo, decidir sobre estado global o usar zustand.
 license: Apache-2.0
 metadata:
   author: ignadev
-  version: "1.0.0"
-  scope:
-    - example
-  auto_invoke:
-    - "crear store"
-    - "nuevo store"
-    - "estado global"
-    - "zustand"
+  version: "1.1.0"
   owner: repo-maintainers
   skill_type: encoded_preference
+  scope: "example"
   risk_level: low
-  allowed_tools:
-    - read
-    - write
-    - edit
-    - glob
-    - grep
+  review_by: "2027-06-30"
 ---
 
 # zustand-store
@@ -33,9 +25,9 @@ No usar para formularios locales, estado derivado o estado que solo consume un c
 
 ## Hard Rules
 
-1. **Un store por dominio**: no mezclar responsabilidades distintas en un store global unico.
+1. **Un store por dominio**: no mezclar responsabilidades distintas en un store global único.
 2. **Named export obligatorio**: nunca `export default`.
-3. **Interface TypeScript unica** para estado y acciones.
+3. **Interface TypeScript única** para estado y acciones.
 4. **Acciones dentro del `create`**: no funciones sueltas que mutan con `setState`.
 5. **Componentes con selectores**: `useStore(state => state.items)`, no `useStore()` entero.
 6. **API en `src/features/<feature>/api/`**: el store consume el API; el componente consume el store.
@@ -43,14 +35,14 @@ No usar para formularios locales, estado derivado o estado que solo consume un c
 
 ## Decision Gates
 
-| Situacion | Decision |
+| Situación | Decision |
 | --- | --- |
 | Lo usa un solo componente | `useState` local |
 | Es estado derivado | variable calculada, no store |
-| Es formulario | estado local o libreria de forms, no Zustand |
+| Es formulario | estado local o librería de forms, no Zustand |
 | Dos o mas componentes/paginas comparten lectura/escritura | store de feature |
-| Es infraestructura agnostica (errores, theme, toast queue) | store en `src/core/<area>/` |
-| Async con feedback al usuario | accion con resultado tipado, `try/catch/finally` y loading |
+| Es infraestructura agnóstica (errores, theme, toast queue) | store en `src/core/<area>/` |
+| Async con feedback al usuario | acción con resultado tipado, `try/catch/finally` y loading |
 | Error de infraestructura (red, 500, inesperado) | reportar a un store global de errores (ver `error-handling`) |
 
 ## Execution Steps
@@ -64,15 +56,15 @@ No usar para formularios locales, estado derivado o estado que solo consume un c
 
 ```ts
 type ActionResult<T = void> =
-	| { ok: true; data: T }
-	| { ok: true }
-	| { ok: false; error: string; kind?: 'validation' | 'domain' | 'infra' };
+  | { ok: true; data: T }
+  | { ok: true }
+  | { ok: false; error: string; kind?: 'validation' | 'domain' | 'infra' };
 
 interface ItemsState {
-	items: Item[];
-	isLoading: boolean;
-	error: string | null;
-	load: () => Promise<ActionResult<Item[]>>;
+  items: Item[];
+  isLoading: boolean;
+  error: string | null;
+  load: () => Promise<ActionResult<Item[]>>;
 }
 ```
 
@@ -83,31 +75,31 @@ import { create } from 'zustand';
 import { fetchItems } from '../api/items.api';
 
 export const useItemsStore = create<ItemsState>()(set => ({
-	items: [],
-	isLoading: false,
-	error: null,
-	load: async () => {
-		set({ isLoading: true, error: null });
+  items: [],
+  isLoading: false,
+  error: null,
+  load: async () => {
+    set({ isLoading: true, error: null });
 
-		try {
-			const items = await fetchItems();
-			set({ items });
-			return { ok: true, data: items };
-		} catch (err) {
-			const message = err instanceof Error ? err.message : 'Error inesperado';
-			set({ error: message });
-			useGlobalErrorStore.getState().reportError({ message, source: 'api' });
-			return { ok: false, error: message, kind: 'infra' };
-		} finally {
-			set({ isLoading: false });
-		}
-	},
+    try {
+      const items = await fetchItems();
+      set({ items });
+      return { ok: true, data: items };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Error inesperado';
+      set({ error: message });
+      useGlobalErrorStore.getState().reportError({ message, source: 'api' });
+      return { ok: false, error: message, kind: 'infra' };
+    } finally {
+      set({ isLoading: false });
+    }
+  },
 }));
 ```
 
 ## Output Contract
 
-Al cerrar una tarea con stores, reportar: ubicacion del store, decision local/global, contrato de acciones async, manejo de errores y tests agregados o actualizados.
+Al cerrar una tarea con stores, reportar: ubicación del store, decision local/global, contrato de acciones async, manejo de errores y tests agregados o actualizados.
 
 ## References
 

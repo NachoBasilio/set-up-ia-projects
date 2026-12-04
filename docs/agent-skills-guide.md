@@ -12,14 +12,14 @@ El formato no define hooks de Shopify, telemetría, MCP, un proveedor concreto n
 
 ### Arquitectura operativa de este framework
 
-Inspirada en el patrón programático de Shopify descrito en la investigación suministrada, la skill funciona como un controlador que ejecuta el contrato de siete etapas `DISCOVER → RETRIEVE → PLAN → GENERATE → VALIDATE → REPAIR → VERIFY` de [`programmatic-workflow.md`](programmatic-workflow.md).
+Siguiendo el patrón de controlador más adaptadores deterministas, la skill funciona como un controlador que ejecuta el contrato de siete etapas `DISCOVER → RETRIEVE → PLAN → GENERATE → VALIDATE → REPAIR → VERIFY` de [`programmatic-workflow.md`](programmatic-workflow.md).
 
 El preflight de identidad del repositorio está en [`repository-targeting.md`](repository-targeting.md) y ocurre antes de leer o cambiar archivos.
 
 ## Responsabilidades
 
 | Componente | Responsabilidad | No debe hacer |
-|---|---|---|
+| --- | --- | --- |
 | `description` | Enrutar la activación con señales positivas y negativas | Contener el manual completo |
 | `SKILL.md` | Orquestar etapas, límites, entradas, salidas y criterios de parada | Inventar comandos, APIs o hechos |
 | LLM | Interpretar intención, adaptar el plan al repositorio y generar propuestas | Ser la única fuente de recuperación o validación |

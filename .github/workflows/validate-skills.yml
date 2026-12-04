@@ -4,15 +4,18 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Run skills validator
-        run: ./scripts/validate-skills.sh
+        run: ./scripts/validate-skills.sh --mode framework
 
       - name: Run validator test suite
         run: ./tests/validate-skills.test.sh
@@ -21,7 +24,44 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep shellcheck
 
       - name: Shellcheck
-        run: shellcheck -x scripts/validate-skills.sh scripts/adapters/*.sh tests/*.sh
+        run: shellcheck -x scripts/*.sh scripts/adapters/*.sh scripts/hooks/pre-commit tests/*.sh
 
       - name: Run adapters test suite
         run: ./tests/adapters.test.sh
+
+      - name: Run installer test suite
+        run: ./tests/install-kit.test.sh
+
+      - name: Run doc checks test suite
+        run: ./tests/doc-checks.test.sh
+
+      - name: Check documentation references
+        run: ./scripts/check-doc-refs.sh
+
+      - name: Check duplicated blocks
+        run: ./scripts/check-duplication.sh
+
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v25.1.0
+        with:
+          globs: "**/*.md"
+
+      - name: Local links and anchors (offline)
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --config lychee.toml --offline --no-progress './**/*.md'
+          fail: true
+
+      # cspell.json importa @cspell/dict-es-es: se instala explicito para no
+      # depender de los diccionarios que traiga una action.
+      - name: Install spelling tools
+        run: npm install --no-save --no-package-lock --ignore-scripts cspell@10.7.0 @cspell/dict-es-es@3.0.9
+
+      - name: Spelling
+        run: npx --no-install cspell --no-progress --config cspell.json "**/*.md"
